@@ -73,6 +73,10 @@ header {
 
 	# Remove "Server" header
 	-Server
+
+    Access-Control-Allow-Origin *
+    Access-Control-Allow-Methods "GET, OPTIONS"
+
 }
 
 header @api {
@@ -88,4 +92,10 @@ route {
 }
 
 # SearXNG
-reverse_proxy localhost:8080
+reverse_proxy searxng:8080 
+
+# Optional: forward other traffic too
+reverse_proxy /* searxng:8080
+
+
+
